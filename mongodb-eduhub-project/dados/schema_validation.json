@@ -1,0 +1,58 @@
+{
+  "users": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "userId",
+        "email",
+        "firstName",
+        "lastName",
+        "role",
+        "dateJoined",
+        "isActive"
+      ],
+      "properties": {
+        "userId": {
+          "bsonType": "string"
+        },
+        "email": {
+          "bsonType": "string",
+          "pattern": "^.+@.+\\..+$"
+        },
+        "role": {
+          "enum": [
+            "student",
+            "instructor",
+            "admin"
+          ]
+        }
+      }
+    }
+  },
+  "courses": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "courseId",
+        "title",
+        "instructorId",
+        "createdAt"
+      ],
+      "properties": {
+        "price": {
+          "bsonType": [
+            "int",
+            "double"
+          ]
+        },
+        "level": {
+          "enum": [
+            "beginner",
+            "intermediate",
+            "advanced"
+          ]
+        }
+      }
+    }
+  }
+}
